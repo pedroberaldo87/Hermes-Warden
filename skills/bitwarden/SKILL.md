@@ -1,7 +1,7 @@
 ---
 name: bitwarden
 description: Use when the user asks anything about Bitwarden or a password. Warden tools only.
-version: 0.1.7
+version: 0.1.8
 metadata:
   hermes:
     tags: [bitwarden, passwords, vault, secrets, security]
@@ -21,7 +21,7 @@ value another way can still return it. The approval dialog is the real control.
 ## Rules
 
 1. Never run `bw` in the terminal, never ask the user to paste a password, code or session
-   key in chat, never write a secret to a file. A guard blocks `bw unlock|login|get password…`
+   key in chat. Never write secrets to files except when the user explicitly authorizes installing a specific credential in a designated private configuration file such as a profile .env. Use approved warden_run injection; verify the target is untracked and ignored by Git where applicable, reject symlinks, enforce owner-only access (0600 on POSIX), preserve unrelated entries and verify without exposing values to the agent, chat, logs or command arguments. Keep the vault original. A guard blocks `bw unlock|login|get password…`
    in terminal calls anyway.
 2. Never ask the user to type a terminal command. Every step has a tool or a button in the
    lock tab (sidebar row **Warden**, or the lock chip in the status bar).

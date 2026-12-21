@@ -10,7 +10,7 @@ Modules:
 - ``tools``    agent tool schemas and handlers.
 """
 
-VERSION = "0.1.7"
+VERSION = "0.1.8"
 PLUGIN_ID = "hermes-warden"
 
 

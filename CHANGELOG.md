@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.8 (2026-12-20)
+
+- The Bitwarden skill now permits installing a specific credential in a private configuration file with explicit user approval. The command approval dialog still applies.
+- Both READMEs explain the local copy and its rotation. No change to broker code, permissions or the session key lifecycle.
+
 ## 0.1.7 (2026-11-27)
 
 Documentation and version metadata only. No behavior change.

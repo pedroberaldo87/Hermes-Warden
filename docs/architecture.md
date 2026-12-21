@@ -2,7 +2,7 @@
 
 How Hermes Warden is built, where the vault lives, and what the agent can and cannot do.
 
-This document is part of the 0.1.7 release (the commit pinned in the catalogue entry), a documentation and version-metadata release. The behavior is the 0.1.5 behavior; the only code changes are the version constants. No behavior changed.
+Version 0.1.8 changes the Bitwarden skill, not the broker. The Bitwarden session key stays in broker memory. A service token is a different credential: with explicit permission, an approved command can write that token to a private configuration file. The file persists independently of the vault. The skill specifies destination checks; the broker does not enforce file permissions or inspect script contents. Output redaction is best effort.
 
 ## What this plugin is, and what it is not
 
@@ -125,7 +125,7 @@ The plugin does not write to the user's Vault, to `~/.ssh`, to shell profiles or
 
 ## Release and catalogue
 
-- Release 0.1.7: the commit pinned in the catalogue entry.
+- The repository and catalogue ship separately. Check the catalogue pin before assuming a repository release is available there.
 - Catalogue entry: `plugin-catalog/hermes-warden.yaml` in `NousResearch/hermes-agent`, with the same sha and version.
 - The catalogue PR is data-only: one YAML file, the sha, the version, the description and the screenshots.
 

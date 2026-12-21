@@ -12,7 +12,7 @@ Sem terminal e sem tutorial: uma aba com um botão para cada passo.<br>Depois é
 
 [![GitHub stars](https://img.shields.io/github/stars/pedroberaldo87/Hermes-Warden?style=for-the-badge&logo=github)](https://github.com/pedroberaldo87/Hermes-Warden/stargazers)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg?style=for-the-badge)](LICENSE)
-![Hermes Warden 0.1.7](https://img.shields.io/badge/Hermes%20Warden-0.1.7-2F6FEB?style=for-the-badge)
+![Hermes Warden 0.1.8](https://img.shields.io/badge/Hermes%20Warden-0.1.8-2F6FEB?style=for-the-badge)
 ![Hermes Agent ≥ 0.22.6](https://img.shields.io/badge/Hermes%20Agent-%E2%89%A5%200.22.6-blueviolet?style=for-the-badge)
 ![Bitwarden CLI 2026.10.1](https://img.shields.io/badge/Bitwarden%20CLI-2026.10.1-175DDC?style=for-the-badge&logo=bitwarden&logoColor=white)
 
@@ -303,6 +303,14 @@ Sem terminal e sem tutorial: uma aba com um botão para cada passo.<br>Depois é
 - As buscas do agente olham nome do item, usuário e URL, e nome de Send; nunca notas, texto de Send nem segredos.
 
 </details>
+
+### Instalar uma credencial para uso automático
+
+Para um comando isolado, prefira a injeção temporária. Se um bot precisa iniciar com o cofre bloqueado, indique a credencial e o destino. Exemplo:
+
+> Instale o token de “Telegram - Studio” como `TELEGRAM_BOT_TOKEN` em `~/.hermes/profiles/studio/.env`. Mantenha o original no Bitwarden.
+
+Confira o comando e o script que ele chama antes de aprovar o `warden_run`. A skill orienta o agente a usar um arquivo acessível só pelo proprietário (`0600`), sem links simbólicos e, em repositórios Git, ignorado e não rastreado. São instruções ao agente, não um bloqueio do sistema de arquivos. A cópia local fica em texto puro. Bloquear o Bitwarden não a remove. Ao trocar o token no cofre, atualize também a cópia local.
 
 ## Privacidade e transparência
 

@@ -12,7 +12,7 @@ No terminal, no setup guide: a tab with a button for each step.<br>Then ask for 
 
 [![GitHub stars](https://img.shields.io/github/stars/pedroberaldo87/Hermes-Warden?style=for-the-badge&logo=github)](https://github.com/pedroberaldo87/Hermes-Warden/stargazers)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg?style=for-the-badge)](LICENSE)
-![Hermes Warden 0.1.7](https://img.shields.io/badge/Hermes%20Warden-0.1.7-2F6FEB?style=for-the-badge)
+![Hermes Warden 0.1.8](https://img.shields.io/badge/Hermes%20Warden-0.1.8-2F6FEB?style=for-the-badge)
 ![Hermes Agent ≥ 0.22.6](https://img.shields.io/badge/Hermes%20Agent-%E2%89%A5%200.22.6-blueviolet?style=for-the-badge)
 ![Bitwarden CLI 2026.10.1](https://img.shields.io/badge/Bitwarden%20CLI-2026.10.1-175DDC?style=for-the-badge&logo=bitwarden&logoColor=white)
 
@@ -303,6 +303,14 @@ No terminal, no setup guide: a tab with a button for each step.<br>Then ask for 
 - Searches by the agent match item names, usernames and URLs, and Send names; never notes, Send text or secrets.
 
 </details>
+
+### Install a credential for unattended use
+
+For one command, prefer temporary injection. If a bot must start while the vault is locked, name the credential and destination explicitly. For example:
+
+> Install the token from “Telegram - Studio” as `TELEGRAM_BOT_TOKEN` in `~/.hermes/profiles/studio/.env`. Keep the original in Bitwarden.
+
+Review the command and any script it calls before approving `warden_run`. The skill calls for an owner-only file (`0600`), no symlinks, and an untracked, ignored path in a Git repository. These are agent instructions, not a filesystem sandbox. The local copy is plaintext. Locking Bitwarden does not remove it, and rotating the vault item does not update it. Replace the local copy when you rotate the token.
 
 ## Privacy and disclosure
 
